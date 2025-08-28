@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Portfolio Manager</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 class="title">Virtual Portfolio Manager</h1>
+        <p class="subtitle">Track your investments and simulate trades</p>
+      </header>
+
+      <div class="portfolio-summary">
+        <div class="summary-card">
+          <h3>Total Value</h3>
+          <div class="value" id="totalValue">$0.00</div>
+        </div>
+        <div class="summary-card">
+          <h3>Total Gain/Loss</h3>
+          <div class="value" id="totalGainLoss">$0.00</div>
+          <div class="percentage" id="totalPercentage">0.00%</div>
+        </div>
+        <div class="summary-card">
+          <h3>Total Invested</h3>
+          <div class="value" id="totalInvested">$0.00</div>
+        </div>
+        <div class="summary-card">
+          <h3>Stocks</h3>
+          <div class="value" id="stockCount">0</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="openAddStockModal()">
+          <span class="btn-icon">+</span>
+          Add Stock
+        </button>
+      </div>
+
+      <div class="stocks-container">
+        <h2>Your Portfolio</h2>
+        <div id="stocksList" class="stocks-list">
+          <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <h3>No stocks in your portfolio yet</h3>
+            <p>Add your first stock to start tracking your investments</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Stock Modal -->
+    <div id="addStockModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Add Stock to Portfolio</h2>
+          <span class="close" onclick="closeAddStockModal()">&times;</span>
+        </div>
+        <form id="addStockForm" onsubmit="addStock(event)">
+          <div class="form-group">
+            <label for="symbol">Stock Symbol</label>
+            <input type="text" id="symbol" placeholder="e.g., AAPL" required />
+          </div>
+          <div class="form-group">
+            <label for="name">Company Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="e.g., Apple Inc."
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="shares">Number of Shares</label>
+            <input
+              type="number"
+              id="shares"
+              min="0.01"
+              step="0.01"
+              placeholder="e.g., 10"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="buyPrice">Buy Price ($)</label>
+            <input
+              type="number"
+              id="buyPrice"
+              min="0.01"
+              step="0.01"
+              placeholder="e.g., 150.00"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="currentPrice">Current Price ($)</label>
+            <input
+              type="number"
+              id="currentPrice"
+              min="0.01"
+              step="0.01"
+              placeholder="e.g., 155.00"
+              required
+            />
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="closeAddStockModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary">Add Stock</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit Stock Modal -->
+    <div id="editStockModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Edit Stock</h2>
+          <span class="close" onclick="closeEditStockModal()">&times;</span>
+        </div>
+        <form id="editStockForm" onsubmit="updateStock(event)">
+          <input type="hidden" id="editStockId" />
+          <div class="form-group">
+            <label for="editShares">Number of Shares</label>
+            <input
+              type="number"
+              id="editShares"
+              min="0.01"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="editBuyPrice">Buy Price ($)</label>
+            <input
+              type="number"
+              id="editBuyPrice"
+              min="0.01"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="editCurrentPrice">Current Price ($)</label>
+            <input
+              type="number"
+              id="editCurrentPrice"
+              min="0.01"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="closeEditStockModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary">Update Stock</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
